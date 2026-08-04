@@ -1,97 +1,114 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# InsureFlow - React Native Mobile Application
 
-# Getting Started
+Production-ready React Native mobile application for the Insurance Policy Claim Management System.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## Overview
 
-## Step 1: Start Metro
+InsureFlow is an enterprise mobile application that consumes the existing Spring Boot REST API backend. It provides authentication, dashboard analytics, claims management, and policy administration capabilities.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## Tech Stack
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+- **React Native** 0.86.0
+- **JavaScript** (no TypeScript)
+- **React Navigation** 6.x (Native Stack + Drawer)
+- **Axios** for API communication
+- **AsyncStorage** for local persistence
+- **React Native Vector Icons** for iconography
+- **Context API** for state management
+- **React Native Gesture Handler + Reanimated**
 
-```sh
-# Using npm
-npm start
+## Initial Modules
 
-# OR using Yarn
-yarn start
-```
+| Module | Features |
+|--------|----------|
+| Authentication | Login, Forgot Password, OTP Verification, Reset Password, Logout |
+| Dashboard | Profile Card, Stats Grid, Claims Summary, Recent Claims, Recent Policies |
+| Navigation | Splash Screen, Auth Flow, Drawer Navigation, Settings (placeholder) |
 
-## Step 2: Build and run your app
+## Getting Started
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+```bash
+# Install dependencies
+npm install
 
-### Android
+# iOS
+cd ios && pod install && cd ..
 
-```sh
-# Using npm
+# Run Android
 npm run android
 
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+# Run iOS
 npm run ios
 
-# OR using Yarn
-yarn ios
+# Start Metro
+npm start
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## Configuration
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+Edit `src/constants/Config.js` to set your backend API URL:
 
-## Step 3: Modify your app
+```javascript
+const API_BASE_URL = __DEV__
+  ? 'http://10.0.2.2:8080'  // Android emulator localhost
+  : 'https://api.insureflow.com';
+```
 
-Now that you have successfully run the app, let's make changes!
+## Project Structure
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+```
+src/
+  api/           # Axios client and API definitions
+  assets/        # Images, icons
+  components/    # Reusable UI components
+    common/      # Generic components (18 total)
+    auth/        # Auth-specific components
+    dashboard/   # Dashboard-specific components
+  constants/     # App constants, routes, API endpoints
+  context/       # React Context providers
+  hooks/         # Custom React hooks
+  navigation/    # React Navigation configuration
+  screens/       # Screen components
+    Auth/        # Login, ForgotPassword, OtpVerification, ResetPassword
+    Dashboard/   # DashboardScreen
+    Settings/    # SettingsScreen
+    Splash/      # SplashScreen
+  services/      # Business logic layer
+  storage/       # AsyncStorage helpers
+  styles/        # Shared styles
+  theme/         # Colors, Typography, Layout tokens
+  utils/         # Utility functions
+  validation/    # Form validation schemas
+  App.js         # Root component
+```
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## Architecture
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+The application follows Clean Architecture principles:
 
-## Congratulations! :tada:
+```
+Presentation (Screen) -> Business Logic (Hook) -> Service Layer -> API Client (Axios) -> Backend
+```
 
-You've successfully run and modified your React Native App. :partying_face:
+No screen directly calls Axios. All API communication flows through the service layer.
 
-### Now what?
+## Role Support
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+The architecture supports three roles:
+- `ROLE_ADMIN` - Full access
+- `ROLE_STAFF` - Limited administrative access
+- `ROLE_CUSTOMER` - Self-service access
 
-# Troubleshooting
+## Documentation
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- [Architecture](docs/Architecture.md)
+- [Folder Structure](docs/FolderStructure.md)
+- [Authentication](docs/Authentication.md)
+- [Navigation](docs/Navigation.md)
+- [API Documentation](docs/API.md)
+- [State Management](docs/StateManagement.md)
+- [Components](docs/Components.md)
+- [Hooks](docs/Hooks.md)
+- [Dashboard](docs/Dashboard.md)
+- [Execution Flow](docs/ExecutionFlow.md)
+- [Developer Guide](docs/DeveloperGuide.md)
